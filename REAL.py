@@ -1,21 +1,34 @@
 import requests
+import tkinter
+from PIL import Image, ImageTk
+import urllib.request
+import io
+def display_image_from_url(url):
+    root = tkinter.Tk()
+    root.title("Cat image")
+    try:
+        with urllib.request.urlopen(url) as u:
+            raw_data = u.read()
+        image = Image.open(io.BytesIO(raw_data))
+        photo_imageobj = ImageTk.PhotoImage(image)
 
-import tkinter as tk
+        label = tkinter.Label(root, image=photo_imageobj)
+        label.pack()
+    except Exception as e:
+        print(f"Image Error whoopsies (-_-;): {e}")
+        error_label = tkinter.Label(root, text=f"Could not load image ({e})")
+        error_label.pack()
+    root.mainloop()
 
-
-
-# window = tk.Tk()
-# window.title("Image Example")
-# window.geometry("400x400")
-
-# tk.PhotoImage(file="cat.png")
-
-def getcat():
-    response = requests.get("https://cataas.com/cat?json=true")
+questionmark = "?"
+def getcat(id):
+    response = requests.get(f"https://cataas.com/cat{id}json=true")
+    print(f"https://cataas.com/cat{id}json=true")
     if response.status_code != 200:
         print("Error fetching data!")
         return None
     data = response.json()
+    return data
     return {
         "id": data["id"],
         "tags": data["tags"],
@@ -23,10 +36,22 @@ def getcat():
         "url": data["url"],
         "mimetype": data["mimetype"],
     }
-randcat = getcat()
-print(randcat)
-catid = input("input a cat id")
-print(f"https://cataas.com/cat/{catid}")
+
+tt123 = "test"
+catask = input("Would you like to get a random cat? Type anything if yes, type EXACTLY 'no' if not. ")
+if catask != "no":
+    data = getcat(questionmark)
+    catid = data["id"]
+    print(data)
+if catask == "no":
+    catid = input("input a cat id ")
+    givencatid = getcat(f"{catid}?")
+    print(givencatid)
+
+display_image_from_url(f"https://cataas.com/cat/{catid}")
+
+
+
 
 
 
