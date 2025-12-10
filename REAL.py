@@ -20,10 +20,25 @@ def display_image_from_url(url):
         error_label.pack()
     root.mainloop()
 
-questionmark = "?"
-def getcat(id):
-    response = requests.get(f"https://cataas.com/cat{id}json=true")
-    print(f"https://cataas.com/cat{id}json=true")
+def getrandcat():
+    response = requests.get(f"https://cataas.com/cat?json=true")
+    if response.status_code != 200:
+        print("Error fetching data!")
+        return None
+    data = response.json()
+    return data
+    return {
+        "id": data["id"],
+        "tags": data["tags"],
+        "created_at": data["created_at"],
+        "url": data["url"],
+        "mimetype": data["mimetype"],
+    }
+
+def catsearcher(tid):
+    
+    response = requests.get(tid)
+    
     if response.status_code != 200:
         print("Error fetching data!")
         return None
@@ -40,13 +55,13 @@ def getcat(id):
 tt123 = "test"
 catask = input("Would you like to get a random cat? Type anything if yes, type EXACTLY 'no' if not. ")
 if catask != "no":
-    data = getcat(questionmark)
+    data = getrandcat()
     catid = data["id"]
     print(data)
 if catask == "no":
     catid = input("input a cat id ")
-    givencatid = getcat(f"{catid}?")
-    print(givencatid)
+    givencatid = ""
+    print(catsearcher(f"https://cataas.com/cat/{catid}?json=true"))
 
 display_image_from_url(f"https://cataas.com/cat/{catid}")
 

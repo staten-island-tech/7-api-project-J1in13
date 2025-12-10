@@ -20,8 +20,9 @@ def display_image_from_url(url):
         error_label.pack()
     root.mainloop()
 
-def getcat():
-    response = requests.get("https://cataas.com/cat?json=true")
+questionmark = ""
+def getcat(id):
+    response = requests.get(f"https://cataas.com/cat{id}?json=true")
     if response.status_code != 200:
         print("Error fetching data!")
         return None
@@ -36,17 +37,18 @@ def getcat():
     }
 
 tt123 = "test"
-catask = input("Would you like to get a random cat? Type anything if yes, type EXACTLY 'no' if not. ")
-if catask != "no" and tt123 == "test":
-    data = getcat()
-    catid = data["id"]
+choice = input("Type 'search' to search for a cat by id and 'random' to find a random cat. ")
+if choice == "search":
+    catid = input("Input a cat id: ")
+    givencatid = getcat(f"/{catid}")
+    print(givencatid)
 
-if tt123 != "test":
-    if catask != "no":
-        print()
-        print(getcat())
-        print()
-    catid = input("input a cat id ")
+if choice == "random":
+    data = getcat(questionmark)
+    catid = data["id"]
+    print(data)
+
+
 
 display_image_from_url(f"https://cataas.com/cat/{catid}")
 
