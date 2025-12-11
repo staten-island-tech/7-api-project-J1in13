@@ -20,14 +20,16 @@ def display_image_from_url(url):
         error_label.pack()
     root.mainloop()
 
-questionmark = ""
+
+
+
 def getcat(id):
-    response = requests.get(f"https://cataas.com/cat{id}?json=true")
+    response = requests.get(id)
     if response.status_code != 200:
         print("Error fetching data!")
         return None
     data = response.json()
-    return data
+    #return data
     return {
         "id": data["id"],
         "tags": data["tags"],
@@ -36,21 +38,31 @@ def getcat(id):
         "mimetype": data["mimetype"],
     }
 
-tt123 = "test"
-choice = input("Type 'search' to search for a cat by id and 'random' to find a random cat. ")
-if choice == "search":
-    catid = input("Input a cat id: ")
-    givencatid = getcat(f"/{catid}")
-    print(givencatid)
 
-if choice == "random":
-    data = getcat(questionmark)
+tt123 = "test"
+catask = input("Would you like to get a random cat? Type anything if yes, type EXACTLY 'no' if not. ")
+if catask != "no":
+    data = getcat("https://cataas.com/cat?json=true")
     catid = data["id"]
     print(data)
+    window = tkinter.Tk()
+    window.title("Cat Info") # title at the top of the window
+    window.geometry("400x250") # set the size (width x height)
+    window.resizable(False, False) # keep it from being resized
+    # --- Widgets (the things that go inside the window) ---
+    # Label: tells user what to do
+    prompt = tkinter.Label(window, text=f"id: {data["id"]}",
+    font=("Arial", 14))
+    prompt.pack(pady=10) # pack() places the widget; pady adds space above and below`
 
-
+if catask == "no":
+    catid = input("input a cat id: ")
+    print(getcat(f"https://cataas.com/cat/{catid}?json=true"))
 
 display_image_from_url(f"https://cataas.com/cat/{catid}")
+
+
+
 
 
 
