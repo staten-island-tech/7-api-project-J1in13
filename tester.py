@@ -14,12 +14,12 @@ def display_image_from_url(url):
 
         label = tkinter.Label(root, image=photo_imageobj)
         label.pack()
+
     except Exception as e:
         print(f"Image Error whoopsies (-_-;): {e}")
         error_label = tkinter.Label(root, text=f"Could not load image ({e})")
         error_label.pack()
     root.mainloop()
-
 
 
 
@@ -29,7 +29,27 @@ def getcat(id):
         print("Error fetching data!")
         return None
     data = response.json()
-    #return data
+
+    window = tkinter.Tk()
+    window.title("Cat info")
+    idtext = tkinter.Label(window, text=f"id : {data["id"]}",
+    font=("Arial", 14))
+    idtext.pack(pady=10) 
+    tagtext = tkinter.Label(window, text=f"tags : {data["tags"]}",
+    font=("Arial", 14))
+    tagtext.pack(pady=10) 
+    created_at_info = tkinter.Label(window, text=f"created at : {data["created_at"]}",
+    font=("Arial", 14))
+    created_at_info.pack(pady=10) 
+    urltext = tkinter.Label(window, text=f"{data4}",
+    font=("Arial", 14))
+    urltext.pack(pady=10) 
+    kinda_unnecessary_text = tkinter.Label(window, text=f"{data5}",
+    font=("Arial", 14))
+    kinda_unnecessary_text.pack(pady=10) 
+
+    print(data)
+    return data
     return {
         "id": data["id"],
         "tags": data["tags"],
@@ -38,28 +58,17 @@ def getcat(id):
         "mimetype": data["mimetype"],
     }
 
-
 tt123 = "test"
 catask = input("Would you like to get a random cat? Type anything if yes, type EXACTLY 'no' if not. ")
 if catask != "no":
     data = getcat("https://cataas.com/cat?json=true")
     catid = data["id"]
-    print(data)
-    window = tkinter.Tk()
-    window.title("Cat Info") # title at the top of the window
-    window.geometry("400x250") # set the size (width x height)
-    window.resizable(False, False) # keep it from being resized
-    # --- Widgets (the things that go inside the window) ---
-    # Label: tells user what to do
-    prompt = tkinter.Label(window, text=f"id: {data["id"]}",
-    font=("Arial", 14))
-    prompt.pack(pady=10) # pack() places the widget; pady adds space above and below`
 
 if catask == "no":
     catid = input("input a cat id: ")
-    print(getcat(f"https://cataas.com/cat/{catid}?json=true"))
+    data = getcat(f"https://cataas.com/cat/{catid}?json=true")
 
-display_image_from_url(f"https://cataas.com/cat/{catid}")
+display_image_from_url(f"https://cataas.com/cat/{catid}", f"url : {data["url"]}", f"mimetype : {data["mimetype"]}")
 
 
 
